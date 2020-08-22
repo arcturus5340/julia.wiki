@@ -2,7 +2,7 @@
 
 check-solution/ - проверка решения  
 Параметры:  
-> code-file - файл с пользовательским кодом  
+> file - файл с пользовательским кодом  
 > language - выбранный язык  
 - c  
 - cpp11  
@@ -15,12 +15,13 @@ check-solution/ - проверка решения
 - python3  
 > task - номер задачи
 
-Возращаемые значения:
+Возвращаемые значения:
 После проверки решения:
 ```
 {
     'status': 'ok',
-    'response': <response>
+    'response': <response>,
+    'code': 0x00,
 }
 ```
 response - json файл с результатами проверки решения вида
@@ -29,7 +30,7 @@ response - json файл с результатами проверки решен
     'status': {
         1: 'OK',
         2: 'OK',
-        3: 'TL/ME/CE/RE/Wrong Answer',
+        3: 'TL||ME||CE||RE||WA',
     },
     'input': {
         1: '0 0',
