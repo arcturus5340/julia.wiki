@@ -10,7 +10,7 @@
 ```
 {
     'status': 'fail',
-    'reason': 'the credentials aren’t valid',
+    'reason': 'invalid credentials',
 }
 ```
 Если авторизация прошла успешно:
