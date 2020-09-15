@@ -1,1 +1,0 @@
-# Welcome to Julia Wiki!
