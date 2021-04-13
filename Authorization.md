@@ -5,7 +5,16 @@ JSON Web Token (JWT) is an Internet standard for creating data with optional sig
 ### How to work with JWT in julia?
 
 For authorization, the user must send a POST request to the `/api/token-auth` containing his username and password:  
-`http post <addr:port>/api/token-auth username=<username> password=<password>`  
+```
+PAYLOAD=$(cat << 'JSON'
+{
+  "username": "username",
+  "password": "password"
+}
+JSON
+)
+curl --request POST --header "Content-Type: application/json" --data "$PAYLOAD" https://julia-api-server.codes/api/token-auth
+```  
 In response, if the data is invalid, the server will send a response with the `400` code. Otherwise, the server will send json with a new generated key (status code `200`):
 ```
 {
@@ -13,10 +22,14 @@ In response, if the data is invalid, the server will send a response with the `4
 }
 ```
 Done! Now, to access API functions that require authentication, the user must provide this key in the request header:  
-`http get localhost:8888/api/users/ Authorization:'JWT <large_token>'`
+```
+curl --request <URL-method> --header "Authorization: JWT <access_token>" <api-address>
+```
 
 ### JWT Token Refresh
 
 After a certain time, the tokens expire and must be renewed. So for updating the API user only needs to send a POST request to the `/api/token-refresh` containing the current expired token:  
-`http post <addr:port>/api/token-refresh token=<old_token>`  
-The server response can be a new token (status code `200`) or, if the entire user session expires, error 400. In this case, you must re-enter your data for authorization in `/api/token-auth`
+```
+curl --request POST --data "token=<old_token>" https://julia-api-server.codes/api/token-refresh  
+```
+The server response can be a new token (status code `200`) or, if the entire user session expires, error `400`. In this case, you must re-enter your data for authorization in `/api/token-auth`
