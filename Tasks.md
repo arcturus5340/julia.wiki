@@ -113,7 +113,9 @@ Parameters:
 |contest|int|yes|ID of the contest, which includes this task| 
 |tl|int|no|Time limit for task execution (default 2 seconds)| 
 |ml|int|no|Memory limit for task execution (default 256MB)|
-|_order|int|yes|Problem order in the contest| 
+|test_cases|list of TestCase objects|no|Test cases of the problem|
+|_order|int|yes|Problem order in the contest|
+  
 Example request:  
 ```
 PAYLOAD=$(cat << 'JSON'
@@ -121,6 +123,16 @@ PAYLOAD=$(cat << 'JSON'
     "title": "New task",
     "content": "Description for new task",
     "contest": 1,
+    "test_cases": [
+        {
+            "input": "test input",
+            "output": "test output",
+        },
+        {
+            "input": "123 456 789",
+            "output": "0",
+        }
+    ]
     "tl": 3,
     "_order": 3,
 }
