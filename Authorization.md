@@ -14,3 +14,9 @@ In response, if the data is invalid, the server will send a response with the `4
 ```
 Done! Now, to access API functions that require authentication, the user must provide this key in the request header:  
 `http get localhost:8888/api/users/ Authorization:'JWT <large_token>'`
+
+### JWT Token Refresh
+
+After a certain time, the tokens expire and must be renewed. So for updating the API user only needs to send a POST request to the `/api/token-refresh` containing the current expired token:  
+`http post <addr:port>/api/token-refresh token=<old_token>`  
+The server response can be a new token (status code `200`) or, if the entire user session expires, error 400. In this case, you must re-enter your data for authorization in `/api/token-auth`
