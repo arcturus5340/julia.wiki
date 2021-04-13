@@ -175,7 +175,9 @@ Parameters:
 |id|int|yes|The contest ID|
   
 Example request:  
-`curl "https://julia-api-server.codes/api/contests/1/tasks"`  
+```
+curl "https://julia-api-server.codes/api/contests/1/tasks"
+```  
 Example response:  
 ```
 {
@@ -246,7 +248,9 @@ Parameters:
 |id|int|no|The contest ID|
   
 Example request:  
-`curl "https://julia-api-server.codes/api/contests/1/tasks"`  
+```
+curl "https://julia-api-server.codes/api/contests/1/tasks"
+```  
 Example response:  
 ```
 {
