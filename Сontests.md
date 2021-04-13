@@ -108,7 +108,7 @@ PAYLOAD=$(cat << 'JSON'
     "title": "New Contest (Edited)",
     "duration": 1800000
 }
-curl --request PATCH --header "Authorization: JWT <access_token>" --header "Content-Type: application/json" --data "$PAYLOAD" "https://julia-api-server.codes/api/contests/"
+curl --request PATCH --header "Authorization: JWT <access_token>" --header "Content-Type: application/json" --data "$PAYLOAD" "https://julia-api-server.codes/api/contests/2"
 ```  
 Example response:  
 ```
@@ -142,7 +142,7 @@ PAYLOAD=$(cat << 'JSON'
     "start_time": 994166101,
     "duration": 1800000
 }
-curl --request PUT --header "Authorization: JWT <access_token>" --header "Content-Type: application/json" --data "$PAYLOAD" "https://julia-api-server.codes/api/contests/"
+curl --request PUT --header "Authorization: JWT <access_token>" --header "Content-Type: application/json" --data "$PAYLOAD" "https://julia-api-server.codes/api/contests/2"
 ```  
 Example response:  
 ```
