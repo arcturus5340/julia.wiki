@@ -66,7 +66,7 @@ Parameters:
 |title|string|yes|Title of the contest being created, which size must be more than 3 characters but not exceed 64|
 |description|string|yes|Contest description|
 |start_time|int|no|Scheduled UNIX start time of the contest. If empty, then the contest starts with the creation time| 
-|duration|int|no|Duration of the contest in milliseconds (default value 7200000)| 
+|duration|int|no|Duration of the contest in seconds (default value 7200)| 
   
 Example request:  
 ```
@@ -99,7 +99,7 @@ Parameters:
 |title|string|no|Title of the contest being created, which size must be more than 3 characters but not exceed 64|
 |description|string|no|Contest description|
 |start_time|int|no|Scheduled UNIX start time of the contest. If empty, then the contest starts with the creation time| 
-|duration|int|no|Duration of the contest in milliseconds (default value 7200000)| 
+|duration|int|no|Duration of the contest in seconds (default value 7200)| 
   
 Example request:  
 ```
@@ -131,7 +131,7 @@ Parameters:
 |title|string|yes|Title of the contest being created, which size must be more than 3 characters but not exceed 64|
 |description|string|yes|Contest description|
 |start_time|int|yes|Scheduled UNIX start time of the contest. If empty, then the contest starts with the creation time| 
-|duration|int|yes|Duration of the contest in milliseconds (default value 7200000)| 
+|duration|int|yes|Duration of the contest in seconds (default value 7200)| 
   
 Example request:  
 ```
