@@ -116,8 +116,7 @@ PAYLOAD=$(cat << 'JSON'
     "lang": "python3",
     "task": 1
 }
-JSON  
-)  
+JSON)
 curl --request POST --header "Authorization: JWT <access_token>" --header "Content-Type: multipart/form-data" --data "$PAYLOAD" --data "code=@code_file.py" "https://julia-api-server.codes/api/solutions/"
 ```  
 Example response:  
