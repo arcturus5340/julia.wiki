@@ -167,6 +167,52 @@ Example response:
 {}
 ```  
   
+## Password Reset
+Reset a user's password. In an e-mail the user will receive a secret key of the following form: {id}_{activation key}. This data is used to confirm the password reset.  
+`POST /api/users/reset_password`  
+Parameters:  
+|Attribute|Type|Required|Description|
+|---------|----|--------|-----------|
+|username|string|no|User nickname| 
+|email|string|no|User email|
+  
+Example request:  
+```
+PAYLOAD=$(cat << 'JSON'
+{
+    "username": "new_user",
+}
+curl --request POST --header "Content-Type: application/json" --data "$PAYLOAD" "https://julia-api-server.codes/api/users/reset_password"
+```  
+Example response:  
+```
+{}
+```  
+  
+## Password Reset Confirmation
+Confirms and applies the password reset.  
+`POST /api/users/:id/reset_password/:activation_key/confirm`  
+Parameters:  
+|Attribute|Type|Required|Description|
+|---------|----|--------|-----------|
+|id|int|yes|The user ID|
+|activation_key|string|yes|Activation key from email| 
+|password|string|yes|New user password|
+  
+Example request:  
+```
+PAYLOAD=$(cat << 'JSON'
+{
+    "password": "new_password",
+}
+curl --request POST --header "Content-Type: application/json" --data "$PAYLOAD" "https://julia-api-server.codes/api/users/1/reset_password/0278641a94644e5aa21a53715d42dedb/confirm"
+```  
+Example response:  
+```
+{}
+```  
+
+
 ## Delete a user  
 Delete a user.  
 `DELETE /api/users/:id`  
