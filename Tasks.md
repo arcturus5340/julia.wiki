@@ -136,6 +136,8 @@ PAYLOAD=$(cat << 'JSON'
     "tl": 3,
     "_order": 3,
 }
+JSON
+)
 curl --request POST --header "Authorization: JWT <access_token>" --header "Content-Type: application/json" --data "$PAYLOAD" "https://julia-api-server.codes/api/tasks/"
 ```  
 Example response:  
@@ -171,6 +173,8 @@ PAYLOAD=$(cat << 'JSON'
     "title": "New task (Edited)",
     "tl": 1
 }
+JSON
+)
 curl --request PATCH --header "Authorization: JWT <access_token>" --header "Content-Type: application/json" --data "$PAYLOAD" "https://julia-api-server.codes/api/tasks/4"
 ```  
 Example response:  
@@ -210,6 +214,8 @@ PAYLOAD=$(cat << 'JSON'
     "tl": 1,
     "ml": 134217728
 }
+JSON
+)
 curl --request PUT --header "Authorization: JWT <access_token>" --header "Content-Type: application/json" --data "$PAYLOAD" "https://julia-api-server.codes/api/tasks/4"
 ```  
 Example response:  
