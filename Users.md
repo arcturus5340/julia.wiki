@@ -100,6 +100,8 @@ PAYLOAD=$(cat << 'JSON'
     "password": "password",
     "email": "new_user@mail.net",
 }
+JSON
+)
 curl --request POST --header "Content-Type: application/json" --data "$PAYLOAD" "https://julia-api-server.codes/api/users/"
 ```  
 Example response:  
@@ -129,6 +131,8 @@ PAYLOAD=$(cat << 'JSON'
 {
     "username": "new_user"
 }
+JSON
+)
 curl --request PATCH --header "Authorization: JWT <access_token>" --header "Content-Type: application/json" --data "$PAYLOAD" "https://julia-api-server.codes/api/users/1"
 ```  
 Example response:  
@@ -160,6 +164,8 @@ PAYLOAD=$(cat << 'JSON'
     "password": "password",
     "email": "new_user@mail.net",
 }
+JSON
+)
 curl --request PUT --header "Authorization: JWT <access_token>" --header "Content-Type: application/json" --data "$PAYLOAD" "https://julia-api-server.codes/api/users/1"
 ```  
 Example response:  
@@ -182,6 +188,8 @@ PAYLOAD=$(cat << 'JSON'
 {
     "username": "new_user",
 }
+JSON
+)
 curl --request POST --header "Content-Type: application/json" --data "$PAYLOAD" "https://julia-api-server.codes/api/users/reset_password"
 ```  
 Example response:  
@@ -205,6 +213,8 @@ PAYLOAD=$(cat << 'JSON'
 {
     "password": "new_password",
 }
+JSON
+)
 curl --request POST --header "Content-Type: application/json" --data "$PAYLOAD" "https://julia-api-server.codes/api/users/1/reset_password/0278641a94644e5aa21a53715d42dedb/confirm"
 ```  
 Example response:  
