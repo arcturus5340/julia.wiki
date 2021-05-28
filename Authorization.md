@@ -33,3 +33,21 @@ After a certain time, the tokens expire and must be renewed. So for updating the
 curl --request POST --data "token=<old_token>" https://julia-api-server.codes/api/token-refresh  
 ```
 The server response can be a new token (status code `200`) or, if the entire user session expires, error `400`. In this case, you must re-enter your data for authorization in `/api/token-auth`
+
+### Authorization via GitHub
+
+To authorize a user through a GitHub account, you need to follow a few simple steps:  
+1. Front-end redirect user to social authorize [url](https://github.com/login/oauth/authorize?client_id=b354a414b25ad4caa59f) with Client ID `b354a414b25ad4caa59f`.
+2. User confirms.
+3. Social provider redirects back to `localhost/auth/github` with param `code`.
+4. Front-end now ready to login the user. To do it, send POST request on julia with code:
+```
+PAYLOAD=$(cat << 'JSON'
+{
+  "code": "afd91931b4609e3d0423",
+}
+JSON
+)
+curl --request POST --header "Content-Type: application/json" --data "$PAYLOAD" https://julia-api-server.codes/api/auth/social/jwt-pair/github
+```
+Backend will either signin the user, either signup, either return error.
